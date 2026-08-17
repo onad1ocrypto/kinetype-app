@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINETYPE — Motion Type Specimen Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1e1a14;
+    --navy2:#fbf6ea;
+    --navy3:#f0e8d4;
+    --line:#d9cdb2;
+    --line-soft:#e7dcc4;
+    --grid:rgba(30,26,20,.06);
+    --cyan:#a3271f;
+    --cyan-dim:#b8695f;
+    --amber:#b8860b;
+    --paper:#1e1a14;
+    --muted:#6f6252;
+    --danger:#7a1f1f;
+    --bg1:#fbf6ea;
+    --bg2:#ede2c8;
+    --bg3:#e6d8b8;
+    --card1:rgba(251,246,234,.9);
+    --card2:rgba(240,232,212,.9);
+    --radius:2px;
+    --mono:'Space Mono', monospace;
+    --sans:'Inter', sans-serif;
+    --display:'Fraunces', serif;
+  }
+  html[data-theme="dark"]{
+    --navy:#f2ead9;
+    --navy2:#241f18;
+    --navy3:#171310;
+    --line:#4a4030;
+    --line-soft:#332c22;
+    --grid:rgba(242,234,217,.05);
+    --cyan:#e2574c;
+    --cyan-dim:#c9756a;
+    --amber:#d9a441;
+    --paper:#f2ead9;
+    --muted:#a99c85;
+    --danger:#ff6b5b;
+    --bg1:#171310;
+    --bg2:#100d0a;
+    --bg3:#0a0806;
+    --card1:rgba(36,30,23,.92);
+    --card2:rgba(23,19,15,.92);
+  }
+  body, .titleblock, .card, .stage, .btn, .layer-btn,
+  .eyebrow, .stampfield, .card-head, .card-name, h1.title{
+    transition: background-color .35s ease, background-image .35s ease, border-color .35s ease, color .35s ease;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(var(--grid) 1.1px, transparent 1.1px) 0 0/9px 9px,
+      radial-gradient(ellipse at top, var(--bg1) 0%, var(--bg2) 60%, var(--bg3) 100%);
+    color:var(--paper);
+    font-family:var(--sans);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--cyan);color:#fbf6ea;}
+
+  a{color:inherit;}
+
+  .sheet{
+    max-width:1280px;
+    margin:0 auto;
+    padding:28px 24px 80px;
+  }
+
+  /* ---------- TITLE BLOCK (header) ---------- */
+  .titleblock{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--navy2), var(--navy3));
+    position:relative;
+    padding:28px 28px 20px;
+    margin-bottom:28px;
+  }
+  .titleblock::before,
+  .titleblock::after,
+  .reg-tl, .reg-tr, .reg-bl, .reg-br{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border-color:var(--cyan);
+    border-style:solid;
+    opacity:.85;
+  }
+  .titleblock::before{ top:-1px; left:-1px; border-width:2px 0 0 2px; }
+  .titleblock::after{ top:-1px; right:-1px; border-width:2px 2px 0 0; }
+  .reg-bl{ bottom:-1px; left:-1px; border-width:0 0 2px 2px; }
+  .reg-br{ bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+    padding-right:46px;
+  }
+  .eyebrow span b{color:var(--muted); font-weight:400;}
+
+  h1.title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(34px, 6vw, 68px);
+    line-height:.95;
+    margin:0 0 12px;
+    letter-spacing:-.01em;
+  }
+  h1.title .stroke{ font-style:italic; font-weight:500; color:transparent; -webkit-text-stroke:1.5px var(--cyan); }
+
+  .subtitle{
+    color:var(--muted);
+    font-size:15px;
+    max-width:600px;
+    line-height:1.55;
+    margin:0 0 20px;
+  }
+
+  .stampline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px dashed var(--line);
+    padding-top:14px;
+  }
+  .stampfield{
+    font-family:var(--mono);
+    font-size:11px;
+    padding:0 20px 0 0;
+    margin-right:20px;
+    border-right:1px solid var(--line-soft);
+    color:var(--muted);
+  }
+  .stampfield:last-child{border-right:none;}
+  .stampfield b{ display:block; color:var(--paper); font-size:13px; margin-top:2px; }
+
+  .signature{
+    position:absolute;
+    bottom:10px;
+    right:16px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.14em;
+    color:var(--cyan-dim);
+    opacity:.8;
+  }
+
+  .gloss{
+    display:block;
+    font-family:var(--sans);
+    font-size:12px;
+    font-style:italic;
+    color:var(--cyan-dim);
+    margin-top:2px;
+    font-weight:400;
+  }
+
+  /* ---------- FILTER / LAYERS ---------- */
+  .layers{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+    font-family:var(--mono);
+    font-size:12px;
+  }
+  .layers .label{ color:var(--muted); letter-spacing:.14em; margin-right:6px; }
+  .layer-btn{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:7px 14px;
+    cursor:pointer;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.05em;
+    transition:all .15s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .layer-btn .dot{ width:7px; height:7px; border-radius:50%; background:var(--line); }
+  .layer-btn:hover{ border-color:var(--cyan); color:var(--paper); }
+  .layer-btn.active{ border-color:var(--cyan); color:#fff; background:var(--cyan); }
+  .layer-btn.active .dot{ background:#fff; }
+
+  .count{
+    margin-left:auto;
+    color:var(--muted);
+    font-family:var(--mono);
+    font-size:11px;
+  }
+  .count b{color:var(--cyan);}
+
+  /* ---------- theme switch (top-right corner) ---------- */
+  .theme-switch{
+    position:absolute;
+    top:14px;
+    right:16px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--navy2);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    z-index:2;
+    transition:border-color .3s ease, background-color .3s ease;
+  }
+  .theme-switch:hover{ border-color:var(--cyan); }
+  .theme-icon{
+    position:absolute;
+    font-size:15px;
+    line-height:1;
+    color:var(--cyan);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .theme-icon.sun{ opacity:1; transform:rotate(0deg) scale(1); }
+  .theme-icon.moon{ opacity:0; transform:rotate(-90deg) scale(.5); }
+  html[data-theme="dark"] .theme-icon.sun{ opacity:0; transform:rotate(90deg) scale(.5); }
+  html[data-theme="dark"] .theme-icon.moon{ opacity:1; transform:rotate(0deg) scale(1); }
+
+  /* ---------- GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:16px;
+  }
+
+  .card{
+    position:relative;
+    border:1px solid var(--line-soft);
+    background:linear-gradient(180deg, var(--card1), var(--card2));
+    box-shadow:0 1px 4px rgba(30,26,20,.08);
+    padding:16px 16px 14px;
+    display:flex;
+    flex-direction:column;
+    min-height:190px;
+  }
+  .card .corner{
+    position:absolute;
+    width:8px; height:8px;
+    border-color:var(--cyan-dim);
+    border-style:solid;
+    opacity:.6;
+  }
+  .card .c-tl{ top:-1px; left:-1px; border-width:1px 0 0 1px; }
+  .card .c-br{ bottom:-1px; right:-1px; border-width:0 1px 1px 0; }
+
+  .card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--cyan-dim);
+    margin-bottom:6px;
+    letter-spacing:.06em;
+  }
+  .card-head .spec{ color:var(--cyan); }
+  .card-head .cat{ color:var(--muted); text-transform:uppercase; }
+
+  .card-name{
+    font-size:15px;
+    font-weight:600;
+    color:var(--paper);
+    margin-bottom:12px;
+  }
+
+  .stage{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    min-height:64px;
+    background:
+      radial-gradient(var(--grid) 1px, transparent 1px) 0 0/14px 14px;
+    border:1px dashed var(--line-soft);
+    padding:0 14px;
+    overflow:hidden;
+    margin-bottom:12px;
+  }
+  .stage .sample{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:22px;
+    color:var(--paper);
+    white-space:nowrap;
+  }
+
+  .card-actions{
+    display:flex;
+    gap:8px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    padding:8px 12px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--muted);
+    cursor:pointer;
+    flex:1;
+    transition:all .15s ease;
+    text-transform:uppercase;
+  }
+  .btn:hover{ border-color:var(--cyan); color:var(--paper); }
+  .btn.copy{ border-color:var(--cyan-dim); color:var(--cyan); }
+  .btn.copy:hover{ background:var(--cyan); color:#fff; border-color:var(--cyan); }
+  .btn.copy.copied{ background:var(--amber); border-color:var(--amber); color:#fff; }
+
+  footer{
+    margin-top:40px;
+    padding-top:18px;
+    border-top:1px dashed var(--line);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; }
+  }
+
+  /* =====================================================
+     ANIMATION LIBRARY (keyframes)
+     ===================================================== */
+
+  .letter{ display:inline-block; will-change:transform, opacity; }
+
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  @keyframes slideDir{
+    from{ opacity:0; transform:translate(var(--dx,0), var(--dy,0)); }
+    to{ opacity:1; transform:translate(0,0); }
+  }
+  @keyframes scaleIn{
+    from{ opacity:0; transform:scale(.4); }
+    60%{ opacity:1; transform:scale(1.08); }
+    to{ transform:scale(1); }
+  }
+  @keyframes blurIn{
+    from{ opacity:0; filter:blur(14px); }
+    to{ opacity:1; filter:blur(0); }
+  }
+  @keyframes glowIn{
+    from{ opacity:0; text-shadow:0 0 2px var(--cyan); }
+    50%{ opacity:1; text-shadow:0 0 24px var(--cyan), 0 0 48px var(--cyan); }
+    to{ text-shadow:0 0 6px rgba(163,39,31,.5); }
+  }
+  @keyframes bounceIn{
+    0%{ opacity:0; transform:translateY(-40px); }
+    50%{ opacity:1; transform:translateY(8px); }
+    70%{ transform:translateY(-6px); }
+    100%{ transform:translateY(0); }
+  }
+  @keyframes flipIn{
+    from{ opacity:0; transform:perspective(400px) rotateX(90deg); }
+    to{ opacity:1; transform:perspective(400px) rotateX(0deg); }
+  }
+  @keyframes rotateIn{
+    from{ opacity:0; transform:rotate(var(--rot,-45deg)) scale(.7); }
+    to{ opacity:1; transform:rotate(0) scale(1); }
+  }
+  @keyframes dropIn{
+    0%{ opacity:0; transform:translateY(-120px); }
+    60%{ opacity:1; transform:translateY(0); }
+    75%{ transform:translateY(-18px); }
+    100%{ transform:translateY(0); }
+  }
+  @keyframes swingIn{
+    0%{ opacity:0; transform:rotate(-20deg); transform-origin:top center; }
+    40%{ opacity:1; transform:rotate(14deg); }
+    60%{ transform:rotate(-8deg); }
+    80%{ transform:rotate(4deg); }
+    100%{ transform:rotate(0); }
+  }
+  @keyframes elasticIn{
+    0%{ opacity:0; transform:scale(0); }
+    55%{ opacity:1; transform:scale(1.25); }
+    75%{ transform:scale(.9); }
+    100%{ transform:scale(1); }
+  }
+  @keyframes skewIn{
+    from{ opacity:0; transform:skewX(-30deg) translateX(-30px); }
+    to{ opacity:1; transform:skewX(0) translateX(0); }
+  }
+  @keyframes typewriter{
+    from{ width:0; }
+    to{ width:100%; }
+  }
+  @keyframes blink{
+    0%,100%{ border-color:transparent; }
+    50%{ border-color:var(--cyan); }
+  }
+  @keyframes unblurFocus{
+    from{ filter:blur(10px); opacity:.3; letter-spacing:.3em; }
+    to{ filter:blur(0); opacity:1; letter-spacing:normal; }
+  }
+  @keyframes zoomBlur{
+    from{ opacity:0; transform:scale(2.4); filter:blur(20px); }
+    to{ opacity:1; transform:scale(1); filter:blur(0); }
+  }
+  @keyframes curtain{
+    from{ clip-path:inset(0 100% 0 0); }
+    to{ clip-path:inset(0 0 0 0); }
+  }
+  @keyframes splitReveal{
+    from{ clip-path:inset(0 50% 0 50%); opacity:0; }
+    to{ clip-path:inset(0 0 0 0); opacity:1; }
+  }
+  @keyframes springPop{
+    0%{ transform:scale(0); }
+    45%{ transform:scale(1.3); }
+    65%{ transform:scale(.92); }
+    85%{ transform:scale(1.06); }
+    100%{ transform:scale(1); }
+  }
+  @keyframes rollIn{
+    from{ opacity:0; transform:translateX(-100%) rotate(-200deg); }
+    to{ opacity:1; transform:translateX(0) rotate(0); }
+  }
+  @keyframes pulseGlow{
+    0%,100%{ text-shadow:0 0 6px rgba(163,39,31,.4); }
+    50%{ text-shadow:0 0 22px var(--cyan), 0 0 40px var(--cyan); }
+  }
+  @keyframes gradientShift{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+  @keyframes flicker{
+    0%,19%,21%,23%,25%,54%,56%,100%{ opacity:1; }
+    20%,22%,24%,55%{ opacity:.3; }
+  }
+  @keyframes floatBob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+  @keyframes shimmer{
+    0%{ background-position:-200% 0; }
+    100%{ background-position:200% 0; }
+  }
+  @keyframes breathing{
+    0%,100%{ transform:scale(1); opacity:.85; }
+    50%{ transform:scale(1.05); opacity:1; }
+  }
+  @keyframes jitter{
+    0%,100%{ transform:translate(0,0); }
+    20%{ transform:translate(-2px,1px); }
+    40%{ transform:translate(2px,-1px); }
+    60%{ transform:translate(-1px,-2px); }
+    80%{ transform:translate(1px,2px); }
+  }
+  @keyframes marquee{
+    from{ transform:translateX(100%); }
+    to{ transform:translateX(-100%); }
+  }
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    14%{ transform:scale(1.18); }
+    28%{ transform:scale(1); }
+    42%{ transform:scale(1.18); }
+    70%{ transform:scale(1); }
+  }
+  @keyframes wobble{
+    0%,100%{ transform:rotate(0); }
+    15%{ transform:rotate(-6deg); }
+    30%{ transform:rotate(5deg); }
+    45%{ transform:rotate(-4deg); }
+    60%{ transform:rotate(3deg); }
+    75%{ transform:rotate(-1deg); }
+  }
+  @keyframes colorCycle{
+    0%{ color:var(--cyan); }
+    33%{ color:var(--amber); }
+    66%{ color:#3f5c3f; }
+    100%{ color:var(--cyan); }
+  }
+  @keyframes underlineDraw{
+    0%{ background-size:0% 2px; }
+    50%{ background-size:100% 2px; }
+    100%{ background-size:0% 2px; background-position:100% 100%; }
+  }
+  @keyframes waveLetter{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+  }
+  @keyframes glitchTop{
+    0%,100%{ clip-path:inset(0 0 60% 0); transform:translate(0); }
+    20%{ transform:translate(-3px,-1px); }
+    40%{ transform:translate(3px,1px); }
+    60%{ transform:translate(-2px,1px); }
+  }
+  @keyframes glitchBottom{
+    0%,100%{ clip-path:inset(60% 0 0 0); transform:translate(0); }
+    20%{ transform:translate(3px,1px); }
+    40%{ transform:translate(-3px,-1px); }
+    60%{ transform:translate(2px,-1px); }
+  }
+  @keyframes staticNoise{
+    0%,100%{ opacity:1; }
+    10%{ opacity:.7; }
+    20%{ opacity:1; }
+    30%{ opacity:.85; }
+    45%{ opacity:1; }
+  }
+  @keyframes neonFlicker{
+    0%,100%{ opacity:1; text-shadow:0 0 4px var(--cyan),0 0 10px var(--cyan),0 0 26px var(--cyan); }
+    3%{ opacity:.4; text-shadow:none; }
+    6%{ opacity:1; text-shadow:0 0 4px var(--cyan),0 0 10px var(--cyan),0 0 26px var(--cyan); }
+    8%{ opacity:.5; text-shadow:none; }
+    10%{ opacity:1; text-shadow:0 0 4px var(--cyan),0 0 10px var(--cyan),0 0 26px var(--cyan); }
+  }
+  @keyframes matrixDrop{
+    from{ opacity:0; transform:translateY(-30px); filter:blur(2px); }
+    70%{ opacity:1; }
+    to{ opacity:1; transform:translateY(0); filter:blur(0); }
+  }
+  @keyframes inkBleed{
+    from{ opacity:0; filter:blur(6px) contrast(.6); letter-spacing:.15em; }
+    to{ opacity:1; filter:blur(0) contrast(1); letter-spacing:normal; }
+  }
+  @keyframes distortWave{
+    0%,100%{ transform:skewY(0deg); }
+    25%{ transform:skewY(2deg); }
+    75%{ transform:skewY(-2deg); }
+  }
+  @keyframes stampIn{
+    0%{ opacity:0; transform:scale(2.2) rotate(-8deg); }
+    60%{ opacity:1; transform:scale(.9) rotate(-8deg); }
+    100%{ transform:scale(1) rotate(-8deg); }
+  }
+  @keyframes revealMask{
+    from{ background-size:0% 100%; }
+    to{ background-size:100% 100%; }
+  }
+  @keyframes tiltShine{
+    0%{ background-position:-150% 0; }
+    100%{ background-position:150% 0; }
+  }
+
+  /* ===== NEW ENTRANCE (masuk) ===== */
+  @keyframes flipYIn{
+    from{ opacity:0; transform:perspective(500px) rotateY(90deg); }
+    to{ opacity:1; transform:perspective(500px) rotateY(0deg); }
+  }
+  @keyframes zoomRotateIn{
+    from{ opacity:0; transform:scale(0) rotate(180deg); }
+    to{ opacity:1; transform:scale(1) rotate(0); }
+  }
+  @keyframes slideRotateIn{
+    from{ opacity:0; transform:translateX(-60px) rotate(-15deg); }
+    to{ opacity:1; transform:translateX(0) rotate(0); }
+  }
+  @keyframes trackingIn{
+    from{ opacity:0; letter-spacing:.5em; }
+    to{ opacity:1; letter-spacing:normal; }
+  }
+  @keyframes popWobbleIn{
+    0%{ opacity:0; transform:scale(0) rotate(0); }
+    50%{ opacity:1; transform:scale(1.15) rotate(6deg); }
+    70%{ transform:scale(.95) rotate(-4deg); }
+    100%{ transform:scale(1) rotate(0); }
+  }
+  @keyframes fadeGlowUp{
+    from{ opacity:0; transform:translateY(24px); text-shadow:0 0 0 transparent; }
+    60%{ opacity:1; text-shadow:0 0 18px var(--cyan); }
+    to{ transform:translateY(0); text-shadow:0 0 4px rgba(163,39,31,.3); }
+  }
+  @keyframes perspectiveTiltIn{
+    from{ opacity:0; transform:perspective(500px) rotateX(-45deg) translateY(-16px); }
+    to{ opacity:1; transform:perspective(500px) rotateX(0) translateY(0); }
+  }
+  @keyframes swoopIn{
+    from{ opacity:0; transform:translate(80px,-40px) rotate(18deg); }
+    to{ opacity:1; transform:translate(0,0) rotate(0); }
+  }
+  @keyframes letterScaleIn{
+    from{ opacity:0; transform:scale(0); }
+    to{ opacity:1; transform:scale(1); }
+  }
+  @keyframes letterRotateIn{
+    from{ opacity:0; transform:rotate(-90deg); }
+    to{ opacity:1; transform:rotate(0); }
+  }
+
+  /* ===== NEW LOOP (berulang) ===== */
+  @keyframes spinLoop{ from{ transform:rotate(0); } to{ transform:rotate(360deg); } }
+  @keyframes skewLoop{ 0%,100%{ transform:skewX(0); } 50%{ transform:skewX(8deg); } }
+  @keyframes twoTonePulse{
+    0%,100%{ color:var(--paper); }
+    50%{ color:var(--cyan); }
+  }
+  @keyframes vScrollLoop{
+    0%,100%{ transform:translateY(10px); }
+    50%{ transform:translateY(-10px); }
+  }
+  @keyframes blurPulse{ 0%,100%{ filter:blur(0); } 50%{ filter:blur(3px); } }
+  @keyframes trackingPulse{ 0%,100%{ letter-spacing:normal; } 50%{ letter-spacing:.15em; } }
+  @keyframes hopLoop{
+    0%,100%{ transform:translateY(0); }
+    20%{ transform:translateY(-16px); }
+    40%{ transform:translateY(0); }
+  }
+  @keyframes shadowDrift{
+    0%{ text-shadow:-4px 4px 0 var(--cyan-dim); }
+    50%{ text-shadow:4px -4px 0 var(--cyan-dim); }
+    100%{ text-shadow:-4px 4px 0 var(--cyan-dim); }
+  }
+  @keyframes softFlicker{
+    0%,88%,100%{ opacity:1; }
+    92%{ opacity:.35; }
+  }
+  @keyframes gentleSway{
+    0%,100%{ transform:rotate(-2deg); }
+    50%{ transform:rotate(2deg); }
+  }
+  @keyframes stretchPulse{
+    0%,100%{ transform:scaleX(1); }
+    50%{ transform:scaleX(1.08); }
+  }
+  @keyframes goldWave{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+  @keyframes vJitter{
+    0%,100%{ transform:translateY(0); }
+    25%{ transform:translateY(-2px); }
+    50%{ transform:translateY(0); }
+    75%{ transform:translateY(2px); }
+  }
+
+  /* ===== NEW SPECIAL FX (efek) ===== */
+  @keyframes chromaShift{
+    0%,100%{ text-shadow:-2px 0 var(--cyan), 2px 0 var(--amber); }
+    50%{ text-shadow:2px 0 var(--cyan), -2px 0 var(--amber); }
+  }
+  @keyframes halftonePulse{
+    0%,100%{ opacity:1; filter:contrast(1); }
+    50%{ opacity:.75; filter:contrast(1.4); }
+  }
+  @keyframes inkSmudge{
+    0%,100%{ transform:skewX(0); filter:blur(0); }
+    50%{ transform:skewX(-3deg); filter:blur(1px); }
+  }
+  @keyframes embossPulse{
+    0%,100%{ text-shadow:1px 1px 0 var(--line), -1px -1px 0 var(--navy2); }
+    50%{ text-shadow:2px 2px 0 var(--line), -2px -2px 0 var(--navy2); }
+  }
+  @keyframes uvShine{
+    0%{ background-position:-150% 0; }
+    100%{ background-position:150% 0; }
+  }
+  @keyframes staticHum{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.9; transform:scale(1.01); }
+  }
+  @keyframes printCrack{
+    0%,100%{ text-shadow:0 0 0 transparent; }
+    50%{ text-shadow:1px 0 0 var(--cyan), -1px 0 0 var(--amber); }
+  }
+  @keyframes lensDistort{
+    0%,100%{ transform:scale(1); filter:blur(0); }
+    50%{ transform:scale(1.06); filter:blur(.5px); }
+  }
+  @keyframes signalDrop{
+    0%,44%,100%{ opacity:1; }
+    46%{ opacity:0; }
+    48%{ opacity:1; }
+    72%{ opacity:1; }
+    74%{ opacity:.25; }
+    76%{ opacity:1; }
+  }
+  @keyframes heatHaze{
+    0%,100%{ transform:translateX(0) skewX(0); }
+    25%{ transform:translateX(1px) skewX(1deg); }
+    75%{ transform:translateX(-1px) skewX(-1deg); }
+  }
+  @keyframes metalSheen{
+    0%{ background-position:-200% 0; }
+    100%{ background-position:200% 0; }
+  }
+  @keyframes pressVibrate{
+    0%,100%{ transform:translate(0,0); }
+    25%{ transform:translate(.5px,-.5px); }
+    50%{ transform:translate(-.5px,.5px); }
+    75%{ transform:translate(.5px,.5px); }
+  }
+
+  .anim-underline{
+    background-image:linear-gradient(var(--cyan), var(--cyan));
+    background-repeat:no-repeat;
+    background-position:0 100%;
+  }
+  .anim-shimmer-text{
+    background:linear-gradient(90deg, var(--paper) 25%, var(--cyan) 50%, var(--paper) 75%);
+    background-size:200% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* hover-family helpers */
+  .hover-target{ display:inline-block; transition:transform .3s ease, color .3s ease, letter-spacing .3s ease; cursor:pointer; }
+  .hover-lift:hover{ transform:translateY(-8px); }
+  .hover-skew:hover{ transform:skewX(-10deg); }
+  .hover-tracking:hover{ letter-spacing:.25em; color:var(--cyan); }
+  .hover-glowring{ position:relative; }
+  .hover-glowring:hover{ text-shadow:0 0 16px var(--cyan); }
+  .hover-splitcolor:hover{ color:var(--amber); }
+  .hover-underline-slide{ position:relative; }
+  .hover-underline-slide::after{
+    content:""; position:absolute; left:0; bottom:-3px; width:0; height:2px; background:var(--amber);
+    transition:width .3s ease;
+  }
+  .hover-underline-slide:hover::after{ width:100%; }
+
+  .hover-grow:hover{ transform:scale(1.15); }
+  .hover-shrink:hover{ transform:scale(.85); }
+  .hover-rotate:hover{ transform:rotate(-6deg); }
+  .hover-blurfocus{ filter:blur(3px); transition:filter .3s ease; }
+  .hover-blurfocus:hover{ filter:blur(0); }
+  .hover-invert{ padding:2px 8px; }
+  .hover-invert:hover{ background:var(--cyan); color:#fff; }
+  .hover-shadowpop:hover{ text-shadow:4px 4px 0 var(--amber); }
+  .hover-jump:hover{ transform:translateY(-6px) scale(1.05); }
+  .hover-squeeze:hover{ letter-spacing:-.03em; color:var(--amber); }
+  .hover-underline-center{ position:relative; }
+  .hover-underline-center::after{
+    content:""; position:absolute; left:50%; bottom:-3px; width:0; height:2px; background:var(--cyan);
+    transform:translateX(-50%); transition:width .3s ease;
+  }
+  .hover-underline-center:hover::after{ width:100%; }
+  .hover-tilt3d:hover{ transform:perspective(300px) rotateX(15deg); }
+
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <div class="titleblock">
+    <button class="theme-switch" id="themeToggle" type="button" aria-label="Ganti tema siang / malam" title="Ganti tema siang / malam">
+      <span class="theme-icon sun">☀</span>
+      <span class="theme-icon moon">☾</span>
+    </button>
+    <div class="reg-bl"></div><div class="reg-br"></div>
+    <div class="eyebrow">
+      <span>JOB NO. <b>KTP-2026-050</b></span>
+      <span>PROOF <b>03 / FINAL</b></span>
+      <span>STOCK <b>CREAM 120GSM</b></span>
+      <span>PRESS <b>OFFSET 2-COLOR</b></span>
+    </div>
+    <h1 class="title">Kine<span class="stroke">type</span></h1>
+    <p class="subtitle">100 text animation specimens, laid out like a printer's proof sheet — numbered, categorized, ready to copy into your project.
+      <span class="gloss">100 spesimen animasi teks, ditata seperti kertas proof percetakan — siap disalin ke proyekmu.</span>
+    </p>
+    <div class="stampline">
+      <div class="stampfield">SPECIMEN COUNT<b>100</b></div>
+      <div class="stampfield">STATUS<b style="color:var(--cyan)">APPROVED FOR PRESS</b></div>
+    </div>
+    <span class="signature">BY SASAM</span>
+  </div>
+
+  <div class="layers">
+    <span class="label">LAYER</span>
+    <button class="layer-btn active" data-cat="all"><span class="dot"></span>ALL</button>
+    <button class="layer-btn" data-cat="masuk"><span class="dot"></span>ENTRANCE</button>
+    <button class="layer-btn" data-cat="berulang"><span class="dot"></span>LOOP</button>
+    <button class="layer-btn" data-cat="hover"><span class="dot"></span>HOVER</button>
+    <button class="layer-btn" data-cat="efek"><span class="dot"></span>SPECIAL FX</button>
+    <span class="count">SELECTED: <b id="visibleCount">100</b> / 100</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span>KINETYPE — Motion Type Specimen Sheet</span>
+    <span>Click "COPY CODE" to copy a ready-to-paste CSS snippet <span class="gloss" style="display:inline">(klik untuk menyalin kode)</span></span>
+  </footer>
+
+</div>
+
+<script>
+/* ---------- helper: bungkus teks jadi <span> per huruf ---------- */
+function splitLetters(text){
+  return [...text].map((ch,i)=>`<span class="letter" style="animation-delay:${i*45}ms">${ch===' '?'&nbsp;':ch}</span>`).join('');
+}
+function splitWords(text){
+  return text.split(' ').map((w,i)=>`<span class="letter" style="animation-delay:${i*90}ms">${w}</span>`).join(' ');
+}
+
+/* ---------- library data ---------- */
+const dur = "0.7s";
+const LIB = [
+  // ===== MASUK (entrance) =====
+  {cat:'masuk', name:'Muncul Pudar', text:'Fade In', mode:'simple', anim:'fadeIn .8s ease forwards',
+    code:`.fade-in{ opacity:0; animation: fadeIn .8s ease forwards; }\n@keyframes fadeIn{ from{opacity:0} to{opacity:1} }`},
+  {cat:'masuk', name:'Geser Naik', text:'Slide Up', mode:'simple', vars:{'--dx':'0px','--dy':'40px'}, anim:'slideDir .6s ease forwards',
+    code:`.slide-up{ animation: slideUp .6s ease forwards; }\n@keyframes slideUp{ from{opacity:0; transform:translateY(40px)} to{opacity:1; transform:translateY(0)} }`},
+  {cat:'masuk', name:'Geser Turun', text:'Slide Down', mode:'simple', vars:{'--dx':'0px','--dy':'-40px'}, anim:'slideDir .6s ease forwards',
+    code:`.slide-down{ animation: slideDown .6s ease forwards; }\n@keyframes slideDown{ from{opacity:0; transform:translateY(-40px)} to{opacity:1; transform:translateY(0)} }`},
+  {cat:'masuk', name:'Geser Kiri', text:'Slide Left', mode:'simple', vars:{'--dx':'50px','--dy':'0px'}, anim:'slideDir .6s ease forwards',
+    code:`.slide-left{ animation: slideLeft .6s ease forwards; }\n@keyframes slideLeft{ from{opacity:0; transform:translateX(50px)} to{opacity:1; transform:translateX(0)} }`},
+  {cat:'masuk', name:'Geser Kanan', text:'Slide Right', mode:'simple', vars:{'--dx':'-50px','--dy':'0px'}, anim:'slideDir .6s ease forwards',
+    code:`.slide-right{ animation: slideRight .6s ease forwards; }\n@keyframes slideRight{ from{opacity:0; transform:translateX(-50px)} to{opacity:1; transform:translateX(0)} }`},
+  {cat:'masuk', name:'Perbesar Masuk', text:'Scale In', mode:'simple', anim:'scaleIn .5s ease forwards',
+    code:`.scale-in{ animation: scaleIn .5s ease forwards; }\n@keyframes scaleIn{ from{opacity:0; transform:scale(.4)} 60%{opacity:1; transform:scale(1.08)} to{transform:scale(1)} }`},
+  {cat:'masuk', name:'Fokus Blur', text:'Blur In', mode:'simple', anim:'blurIn .7s ease forwards',
+    code:`.blur-in{ animation: blurIn .7s ease forwards; }\n@keyframes blurIn{ from{opacity:0; filter:blur(14px)} to{opacity:1; filter:blur(0)} }`},
+  {cat:'masuk', name:'Menyala Masuk', text:'Glow In', mode:'simple', anim:'glowIn 1s ease forwards',
+    code:`.glow-in{ animation: glowIn 1s ease forwards; }\n@keyframes glowIn{ from{opacity:0} 50%{opacity:1; text-shadow:0 0 24px #a3271f} to{text-shadow:0 0 6px rgba(163,39,31,.5)} }`},
+  {cat:'masuk', name:'Pantul Masuk', text:'Bounce In', mode:'simple', anim:'bounceIn .8s ease forwards',
+    code:`.bounce-in{ animation: bounceIn .8s ease forwards; }\n@keyframes bounceIn{ 0%{opacity:0; transform:translateY(-40px)} 50%{opacity:1; transform:translateY(8px)} 70%{transform:translateY(-6px)} 100%{transform:translateY(0)} }`},
+  {cat:'masuk', name:'Balik 3D', text:'Flip In', mode:'simple', anim:'flipIn .7s ease forwards',
+    code:`.flip-in{ animation: flipIn .7s ease forwards; transform-style:preserve-3d; }\n@keyframes flipIn{ from{opacity:0; transform:perspective(400px) rotateX(90deg)} to{opacity:1; transform:perspective(400px) rotateX(0)} }`},
+  {cat:'masuk', name:'Putar Masuk', text:'Rotate In', mode:'simple', anim:'rotateIn .6s ease forwards',
+    code:`.rotate-in{ animation: rotateIn .6s ease forwards; }\n@keyframes rotateIn{ from{opacity:0; transform:rotate(-45deg) scale(.7)} to{opacity:1; transform:rotate(0) scale(1)} }`},
+  {cat:'masuk', name:'Jatuh Berat', text:'Drop In', mode:'simple', anim:'dropIn .9s cubic-bezier(.34,1.4,.64,1) forwards',
+    code:`.drop-in{ animation: dropIn .9s forwards; }\n@keyframes dropIn{ 0%{opacity:0; transform:translateY(-120px)} 60%{opacity:1; transform:translateY(0)} 75%{transform:translateY(-18px)} 100%{transform:translateY(0)} }`},
+  {cat:'masuk', name:'Ayun Masuk', text:'Swing In', mode:'simple', anim:'swingIn .9s ease forwards',
+    code:`.swing-in{ animation: swingIn .9s ease forwards; transform-origin:top center; }\n@keyframes swingIn{ 0%{opacity:0; transform:rotate(-20deg)} 40%{opacity:1; transform:rotate(14deg)} 60%{transform:rotate(-8deg)} 80%{transform:rotate(4deg)} 100%{transform:rotate(0)} }`},
+  {cat:'masuk', name:'Elastis', text:'Elastic In', mode:'simple', anim:'elasticIn .8s ease forwards',
+    code:`.elastic-in{ animation: elasticIn .8s ease forwards; }\n@keyframes elasticIn{ 0%{opacity:0; transform:scale(0)} 55%{opacity:1; transform:scale(1.25)} 75%{transform:scale(.9)} 100%{transform:scale(1)} }`},
+  {cat:'masuk', name:'Miring Masuk', text:'Skew In', mode:'simple', anim:'skewIn .5s ease forwards',
+    code:`.skew-in{ animation: skewIn .5s ease forwards; }\n@keyframes skewIn{ from{opacity:0; transform:skewX(-30deg) translateX(-30px)} to{opacity:1; transform:skewX(0) translateX(0)} }`},
+  {cat:'masuk', name:'Ketik Mesin', text:'Typewriter Text', mode:'typewriter',
+    code:`.typewriter{ display:inline-block; overflow:hidden; white-space:nowrap; border-right:2px solid #a3271f; animation: typewriter 2s steps(20) forwards, blink .7s step-end infinite; }\n@keyframes typewriter{ from{width:0} to{width:100%} }\n@keyframes blink{ 50%{border-color:transparent} }`},
+  {cat:'masuk', name:'Fokus Kabur', text:'Unblur Focus', mode:'simple', anim:'unblurFocus .9s ease forwards',
+    code:`.unblur-focus{ animation: unblurFocus .9s ease forwards; }\n@keyframes unblurFocus{ from{filter:blur(10px); opacity:.3; letter-spacing:.3em} to{filter:blur(0); opacity:1; letter-spacing:normal} }`},
+  {cat:'masuk', name:'Belah Tengah', text:'Split Reveal', mode:'simple', anim:'splitReveal .6s ease forwards',
+    code:`.split-reveal{ animation: splitReveal .6s ease forwards; }\n@keyframes splitReveal{ from{clip-path:inset(0 50% 0 50%); opacity:0} to{clip-path:inset(0 0 0 0); opacity:1} }`},
+  {cat:'masuk', name:'Pop Pegas', text:'Spring Pop', mode:'simple', anim:'springPop .7s ease forwards',
+    code:`.spring-pop{ animation: springPop .7s ease forwards; }\n@keyframes springPop{ 0%{transform:scale(0)} 45%{transform:scale(1.3)} 65%{transform:scale(.92)} 85%{transform:scale(1.06)} 100%{transform:scale(1)} }`},
+  {cat:'masuk', name:'Turun Tinta', text:'Ink Drop', mode:'simple', anim:'matrixDrop .6s ease forwards',
+    code:`.ink-drop{ animation: matrixDrop .6s ease forwards; color:#a3271f; }\n@keyframes matrixDrop{ from{opacity:0; transform:translateY(-30px); filter:blur(2px)} 70%{opacity:1} to{opacity:1; transform:translateY(0); filter:blur(0)} }`},
+  {cat:'masuk', name:'Huruf Pudar Beruntun', text:'Stagger Fade', mode:'letters', kind:'fade',
+    code:`.letter{ display:inline-block; opacity:0; animation: fadeIn .5s ease forwards; }\n/* beri animation-delay berbeda tiap .letter, mis. lewat JS: i*45ms */\n@keyframes fadeIn{ to{opacity:1} }`},
+  {cat:'masuk', name:'Huruf Naik Beruntun', text:'Stagger Slide Up', mode:'letters', kind:'slideup',
+    code:`.letter{ display:inline-block; opacity:0; transform:translateY(20px); animation: slideUpSm .5s ease forwards; }\n@keyframes slideUpSm{ to{opacity:1; transform:translateY(0)} }`},
+
+  {cat:'masuk', name:'Tirai Buka', text:'Curtain Reveal', mode:'simple', anim:'curtain .7s ease forwards',
+    code:`.curtain-reveal{ animation: curtain .7s ease forwards; }\n@keyframes curtain{ from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }`},
+  {cat:'masuk', name:'Gulung Masuk', text:'Roll In', mode:'simple', anim:'rollIn .8s ease forwards',
+    code:`.roll-in{ animation: rollIn .8s ease forwards; }\n@keyframes rollIn{ from{opacity:0; transform:translateX(-100%) rotate(-200deg)} to{opacity:1; transform:translateX(0) rotate(0)} }`},
+  {cat:'masuk', name:'Cap Stempel', text:'Stamp In', mode:'simple', anim:'stampIn .6s ease forwards',
+    code:`.stamp-in{ animation: stampIn .6s ease forwards; }\n@keyframes stampIn{ 0%{opacity:0; transform:scale(2.2) rotate(-8deg)} 60%{opacity:1; transform:scale(.9) rotate(-8deg)} 100%{transform:scale(1) rotate(-8deg)} }`},
+  {cat:'masuk', name:'Rembes Tinta', text:'Ink Bleed', mode:'simple', anim:'inkBleed .7s ease forwards',
+    code:`.ink-bleed{ animation: inkBleed .7s ease forwards; }\n@keyframes inkBleed{ from{opacity:0; filter:blur(6px) contrast(.6); letter-spacing:.15em} to{opacity:1; filter:blur(0) contrast(1); letter-spacing:normal} }`},
+  {cat:'masuk', name:'Fokus Perbesar', text:'Zoom Blur', mode:'simple', anim:'zoomBlur .7s ease forwards',
+    code:`.zoom-blur{ animation: zoomBlur .7s ease forwards; }\n@keyframes zoomBlur{ from{opacity:0; transform:scale(2.4); filter:blur(20px)} to{opacity:1; transform:scale(1); filter:blur(0)} }`},
+  {cat:'masuk', name:'Balik Vertikal', text:'Flip Y In', mode:'simple', anim:'flipYIn .7s ease forwards',
+    code:`.flip-y-in{ animation: flipYIn .7s ease forwards; transform-style:preserve-3d; }\n@keyframes flipYIn{ from{opacity:0; transform:perspective(500px) rotateY(90deg)} to{opacity:1; transform:perspective(500px) rotateY(0)} }`},
+  {cat:'masuk', name:'Putar Perbesar', text:'Zoom Rotate In', mode:'simple', anim:'zoomRotateIn .6s ease forwards',
+    code:`.zoom-rotate-in{ animation: zoomRotateIn .6s ease forwards; }\n@keyframes zoomRotateIn{ from{opacity:0; transform:scale(0) rotate(180deg)} to{opacity:1; transform:scale(1) rotate(0)} }`},
+  {cat:'masuk', name:'Geser Putar', text:'Slide Rotate In', mode:'simple', anim:'slideRotateIn .6s ease forwards',
+    code:`.slide-rotate-in{ animation: slideRotateIn .6s ease forwards; }\n@keyframes slideRotateIn{ from{opacity:0; transform:translateX(-60px) rotate(-15deg)} to{opacity:1; transform:translateX(0) rotate(0)} }`},
+  {cat:'masuk', name:'Renggang ke Rapat', text:'Tracking In', mode:'simple', anim:'trackingIn .7s ease forwards',
+    code:`.tracking-in{ animation: trackingIn .7s ease forwards; }\n@keyframes trackingIn{ from{opacity:0; letter-spacing:.5em} to{opacity:1; letter-spacing:normal} }`},
+  {cat:'masuk', name:'Pop Goyang', text:'Pop Wobble In', mode:'simple', anim:'popWobbleIn .7s ease forwards',
+    code:`.pop-wobble-in{ animation: popWobbleIn .7s ease forwards; }\n@keyframes popWobbleIn{ 0%{opacity:0; transform:scale(0) rotate(0)} 50%{opacity:1; transform:scale(1.15) rotate(6deg)} 70%{transform:scale(.95) rotate(-4deg)} 100%{transform:scale(1) rotate(0)} }`},
+  {cat:'masuk', name:'Muncul Bercahaya', text:'Fade Glow Up', mode:'simple', anim:'fadeGlowUp .8s ease forwards',
+    code:`.fade-glow-up{ animation: fadeGlowUp .8s ease forwards; }\n@keyframes fadeGlowUp{ from{opacity:0; transform:translateY(24px)} 60%{opacity:1; text-shadow:0 0 18px #a3271f} to{transform:translateY(0); text-shadow:0 0 4px rgba(163,39,31,.3)} }`},
+  {cat:'masuk', name:'Miring Perspektif', text:'Perspective Tilt In', mode:'simple', anim:'perspectiveTiltIn .7s ease forwards',
+    code:`.perspective-tilt-in{ animation: perspectiveTiltIn .7s ease forwards; }\n@keyframes perspectiveTiltIn{ from{opacity:0; transform:perspective(500px) rotateX(-45deg) translateY(-16px)} to{opacity:1; transform:perspective(500px) rotateX(0) translateY(0)} }`},
+  {cat:'masuk', name:'Melayang Masuk', text:'Swoop In', mode:'simple', anim:'swoopIn .7s ease forwards',
+    code:`.swoop-in{ animation: swoopIn .7s ease forwards; }\n@keyframes swoopIn{ from{opacity:0; transform:translate(80px,-40px) rotate(18deg)} to{opacity:1; transform:translate(0,0) rotate(0)} }`},
+  {cat:'masuk', name:'Huruf Membesar Beruntun', text:'Stagger Scale', mode:'letters', kind:'scalein',
+    code:`.letter{ display:inline-block; opacity:0; transform:scale(0); animation: letterScaleIn .5s ease forwards; }\n/* beri animation-delay berbeda tiap .letter, mis. i*45ms */\n@keyframes letterScaleIn{ to{opacity:1; transform:scale(1)} }`},
+  {cat:'masuk', name:'Huruf Berputar Beruntun', text:'Stagger Rotate', mode:'letters', kind:'rotatein',
+    code:`.letter{ display:inline-block; opacity:0; transform:rotate(-90deg); animation: letterRotateIn .5s ease forwards; }\n@keyframes letterRotateIn{ to{opacity:1; transform:rotate(0)} }`},
+
+  // ===== BERULANG (loop / ambient) =====
+  {cat:'berulang', name:'Nadi Menyala', text:'Pulse Glow', mode:'loop', anim:'pulseGlow 2s ease-in-out infinite',
+    code:`.pulse-glow{ animation: pulseGlow 2s ease-in-out infinite; }\n@keyframes pulseGlow{ 0%,100%{text-shadow:0 0 6px rgba(163,39,31,.4)} 50%{text-shadow:0 0 22px #a3271f, 0 0 40px #a3271f} }`},
+  {cat:'berulang', name:'Gradasi Bergerak', text:'Gradient Shift', mode:'loop-class', cls:'anim-shimmer-text', anim:'gradientShift 3s ease infinite',
+    code:`.gradient-shift{ background:linear-gradient(90deg,#f2ead9,#a3271f,#f2ead9); background-size:200% 100%; -webkit-background-clip:text; color:transparent; animation: gradientShift 3s ease infinite; }\n@keyframes gradientShift{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }`},
+  {cat:'berulang', name:'Neon Berkedip', text:'Flicker Neon', mode:'loop', anim:'flicker 3s linear infinite',
+    code:`.flicker{ animation: flicker 3s linear infinite; }\n@keyframes flicker{ 0%,19%,21%,23%,25%,54%,56%,100%{opacity:1} 20%,22%,24%,55%{opacity:.3} }`},
+  {cat:'berulang', name:'Melayang', text:'Float Bob', mode:'loop', anim:'floatBob 2.4s ease-in-out infinite',
+    code:`.float-bob{ display:inline-block; animation: floatBob 2.4s ease-in-out infinite; }\n@keyframes floatBob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }`},
+  {cat:'berulang', name:'Kilau Sapuan', text:'Shimmer Sweep', mode:'loop-class', cls:'anim-shimmer-text', anim:'shimmer 2.5s linear infinite',
+    code:`.shimmer{ background:linear-gradient(90deg,#f2ead9 25%,#a3271f 50%,#f2ead9 75%); background-size:200% 100%; -webkit-background-clip:text; color:transparent; animation: shimmer 2.5s linear infinite; }\n@keyframes shimmer{ from{background-position:-200% 0} to{background-position:200% 0} }`},
+  {cat:'berulang', name:'Napas', text:'Breathing', mode:'loop', anim:'breathing 3s ease-in-out infinite',
+    code:`.breathing{ display:inline-block; animation: breathing 3s ease-in-out infinite; }\n@keyframes breathing{ 0%,100%{transform:scale(1); opacity:.85} 50%{transform:scale(1.05); opacity:1} }`},
+  {cat:'berulang', name:'Kursor Berkedip', text:'Blink Cursor', mode:'blinkcursor',
+    code:`.blink-cursor::after{ content:"|"; margin-left:2px; animation: blink 1s step-end infinite; color:#a3271f; }\n@keyframes blink{ 50%{opacity:0} }`},
+  {cat:'berulang', name:'Getar Glitch', text:'Jitter Glitch', mode:'loop', anim:'jitter .3s steps(2) infinite',
+    code:`.jitter{ display:inline-block; animation: jitter .3s steps(2) infinite; }\n@keyframes jitter{ 0%,100%{transform:translate(0,0)} 20%{transform:translate(-2px,1px)} 40%{transform:translate(2px,-1px)} 60%{transform:translate(-1px,-2px)} 80%{transform:translate(1px,2px)} }`},
+  {cat:'berulang', name:'Berjalan (Marquee)', text:'Marquee Scroll Text →', mode:'marquee',
+    code:`.marquee-wrap{ overflow:hidden; }\n.marquee{ display:inline-block; animation: marquee 6s linear infinite; }\n@keyframes marquee{ from{transform:translateX(100%)} to{transform:translateX(-100%)} }`},
+  {cat:'berulang', name:'Detak Jantung', text:'Heartbeat', mode:'loop', anim:'heartbeat 1.6s ease-in-out infinite',
+    code:`.heartbeat{ display:inline-block; animation: heartbeat 1.6s ease-in-out infinite; }\n@keyframes heartbeat{ 0%,100%{transform:scale(1)} 14%{transform:scale(1.18)} 28%{transform:scale(1)} 42%{transform:scale(1.18)} 70%{transform:scale(1)} }`},
+  {cat:'berulang', name:'Goyang', text:'Wobble', mode:'loop', anim:'wobble 2.2s ease-in-out infinite',
+    code:`.wobble{ display:inline-block; animation: wobble 2.2s ease-in-out infinite; }\n@keyframes wobble{ 0%,100%{transform:rotate(0)} 15%{transform:rotate(-6deg)} 30%{transform:rotate(5deg)} 45%{transform:rotate(-4deg)} 60%{transform:rotate(3deg)} 75%{transform:rotate(-1deg)} }`},
+  {cat:'berulang', name:'Warna Berputar', text:'Color Cycle', mode:'loop', anim:'colorCycle 4s linear infinite',
+    code:`.color-cycle{ animation: colorCycle 4s linear infinite; }\n@keyframes colorCycle{ 0%{color:#a3271f} 33%{color:#b8860b} 66%{color:#3f5c3f} 100%{color:#a3271f} }`},
+  {cat:'berulang', name:'Garis Bawah Berulang', text:'Underline Draw', mode:'underline',
+    code:`.underline-draw{ background-image:linear-gradient(#a3271f,#a3271f); background-repeat:no-repeat; background-position:0 100%; animation: underlineDraw 2.4s ease infinite; }\n@keyframes underlineDraw{ 0%{background-size:0% 2px} 50%{background-size:100% 2px} 100%{background-size:0% 2px; background-position:100% 100%} }`},
+  {cat:'berulang', name:'Gelombang Huruf', text:'Wave Letters', mode:'letters', kind:'wave',
+    code:`.letter{ display:inline-block; animation: waveLetter 1.2s ease-in-out infinite; }\n/* beri animation-delay berbeda tiap .letter, mis. i*80ms */\n@keyframes waveLetter{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }`},
+  {cat:'berulang', name:'Cahaya Miring', text:'Tilt Shine', mode:'loop-class', cls:'anim-shimmer-text', anim:'tiltShine 2s linear infinite',
+    code:`.tilt-shine{ background:linear-gradient(120deg,#f2ead9 30%,#b8860b 50%,#f2ead9 70%); background-size:200% 100%; -webkit-background-clip:text; color:transparent; animation: tiltShine 2s linear infinite; }\n@keyframes tiltShine{ 0%{background-position:-150% 0} 100%{background-position:150% 0} }`},
+
+  {cat:'berulang', name:'Putar Terus', text:'Spin Loop', mode:'loop', anim:'spinLoop 3s linear infinite',
+    code:`.spin-loop{ display:inline-block; animation: spinLoop 3s linear infinite; }\n@keyframes spinLoop{ from{transform:rotate(0)} to{transform:rotate(360deg)} }`},
+  {cat:'berulang', name:'Miring Bolak-balik', text:'Skew Loop', mode:'loop', anim:'skewLoop 2s ease-in-out infinite',
+    code:`.skew-loop{ display:inline-block; animation: skewLoop 2s ease-in-out infinite; }\n@keyframes skewLoop{ 0%,100%{transform:skewX(0)} 50%{transform:skewX(8deg)} }`},
+  {cat:'berulang', name:'Warna Berdenyut', text:'Two-Tone Pulse', mode:'loop', anim:'twoTonePulse 2.4s ease-in-out infinite',
+    code:`.two-tone-pulse{ animation: twoTonePulse 2.4s ease-in-out infinite; }\n@keyframes twoTonePulse{ 0%,100%{color:#1e1a14} 50%{color:#a3271f} }`},
+  {cat:'berulang', name:'Geser Vertikal Berulang', text:'Vertical Scroll Loop', mode:'loop', anim:'vScrollLoop 2.4s ease-in-out infinite',
+    code:`.v-scroll-loop{ display:inline-block; animation: vScrollLoop 2.4s ease-in-out infinite; }\n@keyframes vScrollLoop{ 0%,100%{transform:translateY(10px)} 50%{transform:translateY(-10px)} }`},
+  {cat:'berulang', name:'Kabur Berdenyut', text:'Blur Pulse', mode:'loop', anim:'blurPulse 2.6s ease-in-out infinite',
+    code:`.blur-pulse{ animation: blurPulse 2.6s ease-in-out infinite; }\n@keyframes blurPulse{ 0%,100%{filter:blur(0)} 50%{filter:blur(3px)} }`},
+  {cat:'berulang', name:'Renggang Berdenyut', text:'Tracking Pulse', mode:'loop', anim:'trackingPulse 2.6s ease-in-out infinite',
+    code:`.tracking-pulse{ display:inline-block; animation: trackingPulse 2.6s ease-in-out infinite; }\n@keyframes trackingPulse{ 0%,100%{letter-spacing:normal} 50%{letter-spacing:.15em} }`},
+  {cat:'berulang', name:'Lompat-lompat', text:'Hop Loop', mode:'loop', anim:'hopLoop 1.4s ease-in-out infinite',
+    code:`.hop-loop{ display:inline-block; animation: hopLoop 1.4s ease-in-out infinite; }\n@keyframes hopLoop{ 0%,100%{transform:translateY(0)} 20%{transform:translateY(-16px)} 40%{transform:translateY(0)} }`},
+  {cat:'berulang', name:'Bayangan Bergeser', text:'Shadow Drift', mode:'loop', anim:'shadowDrift 3s ease-in-out infinite',
+    code:`.shadow-drift{ animation: shadowDrift 3s ease-in-out infinite; }\n@keyframes shadowDrift{ 0%{text-shadow:-4px 4px 0 #b8695f} 50%{text-shadow:4px -4px 0 #b8695f} 100%{text-shadow:-4px 4px 0 #b8695f} }`},
+  {cat:'berulang', name:'Kedap-kedip Lembut', text:'Soft Flicker', mode:'loop', anim:'softFlicker 4s ease-in-out infinite',
+    code:`.soft-flicker{ animation: softFlicker 4s ease-in-out infinite; }\n@keyframes softFlicker{ 0%,88%,100%{opacity:1} 92%{opacity:.35} }`},
+  {cat:'berulang', name:'Ayun Lembut', text:'Gentle Sway', mode:'loop', anim:'gentleSway 3.2s ease-in-out infinite',
+    code:`.gentle-sway{ display:inline-block; transform-origin:top center; animation: gentleSway 3.2s ease-in-out infinite; }\n@keyframes gentleSway{ 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }`},
+  {cat:'berulang', name:'Melebar Berdenyut', text:'Stretch Pulse', mode:'loop', anim:'stretchPulse 2.2s ease-in-out infinite',
+    code:`.stretch-pulse{ display:inline-block; animation: stretchPulse 2.2s ease-in-out infinite; }\n@keyframes stretchPulse{ 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(1.08)} }`},
+  {cat:'berulang', name:'Kilau Emas', text:'Gold Wave', mode:'loop-class', cls:'anim-shimmer-text', anim:'goldWave 3s ease infinite',
+    code:`.gold-wave{ background:linear-gradient(90deg,#f2ead9,#b8860b,#f2ead9); background-size:200% 100%; -webkit-background-clip:text; color:transparent; animation: goldWave 3s ease infinite; }\n@keyframes goldWave{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }`},
+  {cat:'berulang', name:'Getar Vertikal', text:'Vertical Jitter', mode:'loop', anim:'vJitter .4s steps(2) infinite',
+    code:`.v-jitter{ display:inline-block; animation: vJitter .4s steps(2) infinite; }\n@keyframes vJitter{ 0%,100%{transform:translateY(0)} 25%{transform:translateY(-2px)} 50%{transform:translateY(0)} 75%{transform:translateY(2px)} }`},
+
+  // ===== HOVER (interaktif) =====
+  {cat:'hover', name:'Angkat saat Hover', text:'Hover Lift', mode:'hover', hcls:'hover-lift',
+    code:`.hover-lift{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-lift:hover{ transform: translateY(-8px); }`},
+  {cat:'hover', name:'Miring saat Hover', text:'Hover Skew', mode:'hover', hcls:'hover-skew',
+    code:`.hover-skew{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-skew:hover{ transform: skewX(-10deg); }`},
+  {cat:'hover', name:'Renggang Huruf', text:'Hover Tracking', mode:'hover', hcls:'hover-tracking',
+    code:`.hover-tracking{ display:inline-block; transition: letter-spacing .3s ease, color .3s ease; cursor:pointer; }\n.hover-tracking:hover{ letter-spacing:.25em; color:#a3271f; }`},
+  {cat:'hover', name:'Cincin Cahaya', text:'Hover Glow Ring', mode:'hover', hcls:'hover-glowring',
+    code:`.hover-glowring{ display:inline-block; transition: text-shadow .3s ease; cursor:pointer; }\n.hover-glowring:hover{ text-shadow: 0 0 16px #a3271f; }`},
+  {cat:'hover', name:'Warna Terpisah', text:'Hover Color Split', mode:'hover', hcls:'hover-splitcolor',
+    code:`.hover-splitcolor{ display:inline-block; transition: color .3s ease; cursor:pointer; }\n.hover-splitcolor:hover{ color:#b8860b; }`},
+  {cat:'hover', name:'Garis Bawah Geser', text:'Hover Underline Slide', mode:'hover', hcls:'hover-underline-slide',
+    code:`.hover-underline-slide{ position:relative; display:inline-block; cursor:pointer; }\n.hover-underline-slide::after{ content:""; position:absolute; left:0; bottom:-3px; width:0; height:2px; background:#b8860b; transition:width .3s ease; }\n.hover-underline-slide:hover::after{ width:100%; }`},
+  {cat:'hover', name:'Acak Huruf', text:'Hover Scramble', mode:'scramble',
+    code:`// JS: saat hover, ganti tiap huruf secara acak beberapa kali\n// lalu settle kembali ke huruf aslinya satu per satu.\nconst chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ";\nfunction scramble(el, original){ /* lihat versi lengkap di file proyek */ }`},
+
+  {cat:'hover', name:'Membesar saat Hover', text:'Hover Grow', mode:'hover', hcls:'hover-grow',
+    code:`.hover-grow{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-grow:hover{ transform: scale(1.15); }`},
+  {cat:'hover', name:'Mengecil saat Hover', text:'Hover Shrink', mode:'hover', hcls:'hover-shrink',
+    code:`.hover-shrink{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-shrink:hover{ transform: scale(.85); }`},
+  {cat:'hover', name:'Miring saat Hover', text:'Hover Rotate', mode:'hover', hcls:'hover-rotate',
+    code:`.hover-rotate{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-rotate:hover{ transform: rotate(-6deg); }`},
+  {cat:'hover', name:'Fokus saat Hover', text:'Hover Blur Focus', mode:'hover', hcls:'hover-blurfocus',
+    code:`.hover-blurfocus{ display:inline-block; filter:blur(3px); transition: filter .3s ease; cursor:pointer; }\n.hover-blurfocus:hover{ filter: blur(0); }`},
+  {cat:'hover', name:'Balik Warna saat Hover', text:'Hover Invert', mode:'hover', hcls:'hover-invert',
+    code:`.hover-invert{ display:inline-block; padding:2px 8px; transition: background .3s ease, color .3s ease; cursor:pointer; }\n.hover-invert:hover{ background:#a3271f; color:#fff; }`},
+  {cat:'hover', name:'Bayangan Pop saat Hover', text:'Hover Shadow Pop', mode:'hover', hcls:'hover-shadowpop',
+    code:`.hover-shadowpop{ display:inline-block; transition: text-shadow .3s ease; cursor:pointer; }\n.hover-shadowpop:hover{ text-shadow: 4px 4px 0 #b8860b; }`},
+  {cat:'hover', name:'Lompat saat Hover', text:'Hover Jump', mode:'hover', hcls:'hover-jump',
+    code:`.hover-jump{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-jump:hover{ transform: translateY(-6px) scale(1.05); }`},
+  {cat:'hover', name:'Merapat saat Hover', text:'Hover Squeeze', mode:'hover', hcls:'hover-squeeze',
+    code:`.hover-squeeze{ display:inline-block; transition: letter-spacing .3s ease, color .3s ease; cursor:pointer; }\n.hover-squeeze:hover{ letter-spacing:-.03em; color:#b8860b; }`},
+  {cat:'hover', name:'Garis Tengah Melebar', text:'Hover Underline Center', mode:'hover', hcls:'hover-underline-center',
+    code:`.hover-underline-center{ position:relative; display:inline-block; cursor:pointer; }\n.hover-underline-center::after{ content:""; position:absolute; left:50%; bottom:-3px; width:0; height:2px; background:#a3271f; transform:translateX(-50%); transition:width .3s ease; }\n.hover-underline-center:hover::after{ width:100%; }`},
+  {cat:'hover', name:'Miring 3D saat Hover', text:'Hover Tilt 3D', mode:'hover', hcls:'hover-tilt3d',
+    code:`.hover-tilt3d{ display:inline-block; transition: transform .3s ease; cursor:pointer; }\n.hover-tilt3d:hover{ transform: perspective(300px) rotateX(15deg); }`},
+
+  // ===== EFEK KHUSUS =====
+  {cat:'efek', name:'Misregistrasi Cetak', text:'Print Misregister', mode:'glitch',
+    code:`.glitch{ position:relative; display:inline-block; }\n.glitch::before, .glitch::after{ content:attr(data-text); position:absolute; left:0; top:0; width:100%; }\n.glitch::before{ color:#b8860b; animation: glitchTop 1.2s infinite linear alternate-reverse; }\n.glitch::after{ color:#a3271f; animation: glitchBottom 1.2s infinite linear alternate-reverse; }\n@keyframes glitchTop{ 0%,100%{clip-path:inset(0 0 60% 0)} 50%{transform:translate(-3px,-1px)} }\n@keyframes glitchBottom{ 0%,100%{clip-path:inset(60% 0 0 0)} 50%{transform:translate(3px,1px)} }`},
+  {cat:'efek', name:'Butiran Kertas', text:'Paper Grain', mode:'loop', anim:'staticNoise 2s steps(6) infinite',
+    code:`.static-noise{ animation: staticNoise 2s steps(6) infinite; }\n@keyframes staticNoise{ 0%,100%{opacity:1} 10%{opacity:.7} 20%{opacity:1} 30%{opacity:.85} 45%{opacity:1} }`},
+  {cat:'efek', name:'Lampu Meja Proof', text:'Light Table Flicker', mode:'loop', anim:'neonFlicker 3s infinite',
+    code:`.light-table-flicker{ color:#a3271f; animation: neonFlicker 3s infinite; }\n@keyframes neonFlicker{ 0%,100%{opacity:1; text-shadow:0 0 4px #a3271f,0 0 10px #a3271f,0 0 26px #a3271f} 3%,8%{opacity:.4; text-shadow:none} }`},
+  {cat:'efek', name:'Gelombang Distorsi', text:'Distort Wave', mode:'loop', anim:'distortWave 2.4s ease-in-out infinite',
+    code:`.distort-wave{ display:inline-block; animation: distortWave 2.4s ease-in-out infinite; }\n@keyframes distortWave{ 0%,100%{transform:skewY(0)} 25%{transform:skewY(2deg)} 75%{transform:skewY(-2deg)} }`},
+  {cat:'efek', name:'Highlight Sapu', text:'Reveal Mask', mode:'mask',
+    code:`.reveal-mask{ background-image:linear-gradient(#b8860b,#b8860b); background-repeat:no-repeat; background-size:0% 100%; animation: revealMask 1s ease forwards; -webkit-background-clip: text; }\n@keyframes revealMask{ from{background-size:0% 100%} to{background-size:100% 100%} }`},
+  {cat:'efek', name:'Pindai Mesin Cetak', text:'Press Scan', mode:'scan',
+    code:`.press-scan{ position:relative; overflow:hidden; }\n.press-scan::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent, rgba(163,39,31,.5), transparent); animation: scanline 2s linear infinite; }\n@keyframes scanline{ from{transform:translateY(-100%)} to{transform:translateY(100%)} }`},
+  {cat:'efek', name:'Aberasi Warna', text:'Chroma Shift', mode:'loop', anim:'chromaShift 2.4s ease-in-out infinite',
+    code:`.chroma-shift{ animation: chromaShift 2.4s ease-in-out infinite; }\n@keyframes chromaShift{ 0%,100%{text-shadow:-2px 0 #a3271f, 2px 0 #b8860b} 50%{text-shadow:2px 0 #a3271f, -2px 0 #b8860b} }`},
+  {cat:'efek', name:'Denyut Halftone', text:'Halftone Pulse', mode:'loop', anim:'halftonePulse 2s ease-in-out infinite',
+    code:`.halftone-pulse{ animation: halftonePulse 2s ease-in-out infinite; }\n@keyframes halftonePulse{ 0%,100%{opacity:1; filter:contrast(1)} 50%{opacity:.75; filter:contrast(1.4)} }`},
+  {cat:'efek', name:'Noda Tinta', text:'Ink Smudge', mode:'loop', anim:'inkSmudge 2.6s ease-in-out infinite',
+    code:`.ink-smudge{ display:inline-block; animation: inkSmudge 2.6s ease-in-out infinite; }\n@keyframes inkSmudge{ 0%,100%{transform:skewX(0); filter:blur(0)} 50%{transform:skewX(-3deg); filter:blur(1px)} }`},
+  {cat:'efek', name:'Cap Timbul', text:'Emboss Pulse', mode:'loop', anim:'embossPulse 2.4s ease-in-out infinite',
+    code:`.emboss-pulse{ animation: embossPulse 2.4s ease-in-out infinite; }\n@keyframes embossPulse{ 0%,100%{text-shadow:1px 1px 0 #d9cdb2, -1px -1px 0 #fbf6ea} 50%{text-shadow:2px 2px 0 #d9cdb2, -2px -2px 0 #fbf6ea} }`},
+  {cat:'efek', name:'Kilap UV', text:'UV Shine', mode:'loop-class', cls:'anim-shimmer-text', anim:'uvShine 1.8s linear infinite',
+    code:`.uv-shine{ background:linear-gradient(90deg,#f2ead9 25%,#b8860b 50%,#f2ead9 75%); background-size:200% 100%; -webkit-background-clip:text; color:transparent; animation: uvShine 1.8s linear infinite; }\n@keyframes uvShine{ from{background-position:-150% 0} to{background-position:150% 0} }`},
+  {cat:'efek', name:'Dengung Statis', text:'Static Hum', mode:'loop', anim:'staticHum 1.6s ease-in-out infinite',
+    code:`.static-hum{ display:inline-block; animation: staticHum 1.6s ease-in-out infinite; }\n@keyframes staticHum{ 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.9; transform:scale(1.01)} }`},
+  {cat:'efek', name:'Retak Cetak', text:'Print Crack', mode:'loop', anim:'printCrack 1.4s ease-in-out infinite',
+    code:`.print-crack{ animation: printCrack 1.4s ease-in-out infinite; }\n@keyframes printCrack{ 0%,100%{text-shadow:0 0 0 transparent} 50%{text-shadow:1px 0 0 #a3271f, -1px 0 0 #b8860b} }`},
+  {cat:'efek', name:'Distorsi Lensa', text:'Lens Distort', mode:'loop', anim:'lensDistort 2.4s ease-in-out infinite',
+    code:`.lens-distort{ display:inline-block; animation: lensDistort 2.4s ease-in-out infinite; }\n@keyframes lensDistort{ 0%,100%{transform:scale(1); filter:blur(0)} 50%{transform:scale(1.06); filter:blur(.5px)} }`},
+  {cat:'efek', name:'Sinyal Terputus', text:'Signal Drop', mode:'loop', anim:'signalDrop 3s linear infinite',
+    code:`.signal-drop{ animation: signalDrop 3s linear infinite; }\n@keyframes signalDrop{ 0%,44%,100%{opacity:1} 46%{opacity:0} 48%{opacity:1} 72%{opacity:1} 74%{opacity:.25} 76%{opacity:1} }`},
+  {cat:'efek', name:'Uap Panas', text:'Heat Haze', mode:'loop', anim:'heatHaze 2s ease-in-out infinite',
+    code:`.heat-haze{ display:inline-block; animation: heatHaze 2s ease-in-out infinite; }\n@keyframes heatHaze{ 0%,100%{transform:translateX(0) skewX(0)} 25%{transform:translateX(1px) skewX(1deg)} 75%{transform:translateX(-1px) skewX(-1deg)} }`},
+  {cat:'efek', name:'Pantulan Logam', text:'Metal Sheen', mode:'loop-class', cls:'anim-shimmer-text', anim:'metalSheen 2.5s linear infinite',
+    code:`.metal-sheen{ background:linear-gradient(90deg,#f2ead9 25%,#6f6252 50%,#f2ead9 75%); background-size:200% 100%; -webkit-background-clip:text; color:transparent; animation: metalSheen 2.5s linear infinite; }\n@keyframes metalSheen{ from{background-position:-200% 0} to{background-position:200% 0} }`},
+  {cat:'efek', name:'Getar Mesin Cetak', text:'Press Vibrate', mode:'loop', anim:'pressVibrate .3s steps(2) infinite',
+    code:`.press-vibrate{ display:inline-block; animation: pressVibrate .3s steps(2) infinite; }\n@keyframes pressVibrate{ 0%,100%{transform:translate(0,0)} 25%{transform:translate(.5px,-.5px)} 50%{transform:translate(-.5px,.5px)} 75%{transform:translate(.5px,.5px)} }`},
+];
+
+/* ---------- render ---------- */
+const grid = document.getElementById('grid');
+const catLabels = {masuk:'ENTRANCE', berulang:'LOOP', hover:'HOVER', efek:'SPECIAL FX'};
+
+function buildStage(item, i){
+  const uid = 'stg'+i;
+  if(item.mode==='letters'){
+    const kindAnim = {fade:'fadeIn .5s ease forwards', slideup:'slideDir .5s ease forwards', wave:'waveLetter 1.2s ease-in-out infinite', scalein:'letterScaleIn .5s ease forwards', rotatein:'letterRotateIn .5s ease forwards'}[item.kind];
+    const html = [...item.text].map((ch,idx)=>{
+      const delay = item.kind==='wave' ? idx*80 : idx*45;
+      const style = item.kind==='slideup' ? `animation-delay:${delay}ms; --dx:0px; --dy:20px;` : `animation-delay:${delay}ms;`;
+      return `<span class="letter" style="opacity:${item.kind==='wave'?1:0};display:inline-block;animation:${kindAnim};${style}">${ch===' '?'&nbsp;':ch}</span>`;
+    }).join('');
+    return `<span class="sample" id="${uid}">${html}</span>`;
+  }
+  if(item.mode==='words'){
+    const html = item.text.split(' ').map((w,idx)=>`<span class="letter" style="opacity:0;display:inline-block;animation:fadeIn .5s ease forwards;animation-delay:${idx*90}ms">${w}</span>`).join(' ');
+    return `<span class="sample" id="${uid}">${html}</span>`;
+  }
+  if(item.mode==='typewriter'){
+    return `<span class="sample" id="${uid}" style="display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid var(--cyan);animation:typewriter 2s steps(20) forwards, blink .7s step-end infinite">${item.text}</span>`;
+  }
+  if(item.mode==='marquee'){
+    return `<span class="sample" id="${uid}" style="display:inline-block;animation:marquee 6s linear infinite">${item.text}</span>`;
+  }
+  if(item.mode==='underline'){
+    return `<span class="sample anim-underline" id="${uid}" style="animation:underlineDraw 2.4s ease infinite">${item.text}</span>`;
+  }
+  if(item.mode==='hover'){
+    return `<span class="sample hover-target ${item.hcls}" id="${uid}">${item.text}</span>`;
+  }
+  if(item.mode==='scramble'){
+    return `<span class="sample hover-target" id="${uid}" data-original="${item.text}">${item.text}</span>`;
+  }
+  if(item.mode==='glitch'){
+    return `<span class="sample" id="${uid}" data-text="${item.text}" style="position:relative;color:var(--paper)">${item.text}<span style="position:absolute;left:0;top:0;color:#b8860b;clip-path:inset(0 0 60% 0);animation:glitchTop 1.2s infinite linear alternate-reverse">${item.text}</span><span style="position:absolute;left:0;top:0;color:var(--cyan);clip-path:inset(60% 0 0 0);animation:glitchBottom 1.2s infinite linear alternate-reverse">${item.text}</span></span>`;
+  }
+  if(item.mode==='mask'){
+    return `<span class="sample" id="${uid}" style="background-image:linear-gradient(var(--amber),var(--amber));background-repeat:no-repeat;background-size:0% 100%;-webkit-background-clip:text;animation:revealMask 1s ease forwards">${item.text}</span>`;
+  }
+  if(item.mode==='scan'){
+    return `<span class="sample" id="${uid}" style="position:relative;display:inline-block;overflow:hidden">${item.text}<span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(163,39,31,.5),transparent);animation:scanline 2s linear infinite"></span></span>`;
+  }
+  if(item.mode==='blinkcursor'){
+    return `<span class="sample" id="${uid}">${item.text}<span style="margin-left:2px;color:var(--cyan);animation:blink 1s step-end infinite">|</span></span>`;
+  }
+  if(item.mode==='loop-class'){
+    return `<span class="sample ${item.cls}" id="${uid}" style="animation:${item.anim}">${item.text}</span>`;
+  }
+  // simple + loop (anim string already includes forwards/infinite as needed)
+  let varStyle = '';
+  if(item.vars){ varStyle = Object.entries(item.vars).map(([k,v])=>`${k}:${v}`).join(';')+';'; }
+  return `<span class="sample" id="${uid}" style="${varStyle}animation:${item.anim}">${item.text}</span>`;
+}
+
+function render(filter){
+  grid.innerHTML = '';
+  let n = 0;
+  LIB.forEach((item, i)=>{
+    if(filter!=='all' && item.cat!==filter) return;
+    n++;
+    const specNo = String(i+1).padStart(3,'0');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="corner c-tl"></div><div class="corner c-br"></div>
+      <div class="card-head"><span class="spec">PROOF-${specNo}</span><span class="cat">${catLabels[item.cat] || item.cat}</span></div>
+      <div class="card-name">${item.text}<span class="gloss">${item.name}</span></div>
+      <div class="stage">${buildStage(item, i)}</div>
+      <div class="card-actions">
+        <button class="btn restart" data-i="${i}">Restart</button>
+        <button class="btn copy" data-i="${i}">Copy Code</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('visibleCount').textContent = n;
+}
+
+render('all');
+
+/* ---------- interactions ---------- */
+grid.addEventListener('click', (e)=>{
+  const restartBtn = e.target.closest('.restart');
+  const copyBtn = e.target.closest('.copy');
+
+  if(restartBtn){
+    const i = +restartBtn.dataset.i;
+    const stage = restartBtn.closest('.card').querySelector('.stage');
+    const item = LIB[i];
+    stage.innerHTML = buildStage(item, i);
+    if(item.mode==='scramble'){
+      const el = stage.querySelector('.sample');
+      wireScramble(el);
+    }
+  }
+
+  if(copyBtn){
+    const i = +copyBtn.dataset.i;
+    navigator.clipboard.writeText(LIB[i].code).then(()=>{
+      copyBtn.textContent = 'Copied!';
+      copyBtn.classList.add('copied');
+      setTimeout(()=>{ copyBtn.textContent='Copy Code'; copyBtn.classList.remove('copied'); }, 1400);
+    });
+  }
+});
+
+/* ---------- filter buttons ---------- */
+document.querySelectorAll('.layer-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.layer-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.cat);
+    wireAllScrambles();
+  });
+});
+
+/* ---------- tema siang / malam ---------- */
+const rootEl = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+function setTheme(mode){
+  if(mode === 'dark'){
+    rootEl.setAttribute('data-theme','dark');
+  } else {
+    rootEl.removeAttribute('data-theme');
+  }
+}
+themeBtn.addEventListener('click', ()=>{
+  const isDark = rootEl.getAttribute('data-theme') === 'dark';
+  setTheme(isDark ? 'light' : 'dark');
+});
+
+/* ---------- scramble hover effect ---------- */
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function wireScramble(el){
+  if(!el || el._wired) return;
+  el._wired = true;
+  const original = el.dataset.original || el.textContent;
+  el.dataset.original = original;
+  let interval = null;
+  el.addEventListener('mouseenter', ()=>{
+    let iteration = 0;
+    clearInterval(interval);
+    interval = setInterval(()=>{
+      el.textContent = original.split('').map((ch,idx)=>{
+        if(ch===' ') return ' ';
+        if(idx < iteration) return original[idx];
+        return SCRAMBLE_CHARS[Math.floor(Math.random()*SCRAMBLE_CHARS.length)];
+      }).join('');
+      if(iteration >= original.length) clearInterval(interval);
+      iteration += 1/2;
+    }, 35);
+  });
+  el.addEventListener('mouseleave', ()=>{
+    clearInterval(interval);
+    el.textContent = original;
+  });
+}
+function wireAllScrambles(){
+  document.querySelectorAll('.stage .sample[data-original]').forEach(wireScramble);
+}
+wireAllScrambles();
+</script>
+</body>
+</html>
